@@ -353,6 +353,9 @@ body.drawer-open .drawer { display: flex; animation: drawer-in 0.8s var(--ease);
   .stat .lbl { font-size: 11.5px; }
 }
 
+/* 項目へ直接飛んだとき、カードの上端が隠れないように */
+.card[id], .news-card[id] { scroll-margin-top: 24px; }
+
 /* NEWSカード */
 .news-list { display: flex; flex-direction: column; gap: 18px; }
 .news-card {
