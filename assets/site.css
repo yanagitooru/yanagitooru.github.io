@@ -337,8 +337,8 @@ body.drawer-open .drawer { display: flex; animation: drawer-in 0.8s var(--ease);
 }
 
 /* 数字チップ */
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-@media (max-width: 860px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+.stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+@media (max-width: 860px) { .stats { grid-template-columns: repeat(2, 1fr); } .stats .stat:last-child { grid-column: 1 / -1; } }
 .stat {
   background: var(--surface); border: 2.5px solid var(--line); border-radius: 24px;
   padding: 20px; text-align: center; box-shadow: var(--shadow);

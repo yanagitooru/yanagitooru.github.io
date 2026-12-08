@@ -87,9 +87,9 @@
     var m = /(?:^|\/)(index|news|profile|portfolio|vrchat|contact)\.html(?:[?#].*)?$/.exec(href || "");
     return m ? m[1] : null;
   }
-  function syncHash(name) {
+  function syncHash(name, anchor) {
     try {
-      var h = name === "index" ? window.location.pathname + window.location.search : "#" + name;
+      var h = name === "index" ? window.location.pathname + window.location.search : "#" + name + (anchor ? "/" + anchor : "");
       if (window.location.hash !== ("#" + name) || name === "index") {
         window.history.pushState(null, "", h);
       }
@@ -147,11 +147,11 @@
     if (!views[name]) return;
     setDrawer(false);
     if (name === current) {
-      if (anchor) scrollToAnchor(anchor);
+      if (anchor) { syncHash(name, anchor); scrollToAnchor(anchor); }
       else window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
       return;
     }
-    if (push !== false) syncHash(name);
+    if (push !== false) syncHash(name, anchor);
     if (reduced || !curtain) { showView(name); scrollToAnchor(anchor); return; }
     if (navBusy) { navSeq++; navBusy = false; showView(name); scrollToAnchor(anchor); return; }
     navBusy = true;
@@ -195,18 +195,24 @@
     }
   });
 
-  /* 戻る／進む・#news 等の直接リンク */
-  function nameFromHash() {
+  /* 戻る／進む・#news 等の直接リンク（#portfolio/jsf のように項目アンカー付きも可） */
+  function hashParts() {
     var h = window.location.hash.replace(/^#\/?/, "");
-    return views[h] ? h : null;
+    var parts = h.split("/");
+    return { name: views[parts[0]] ? parts[0] : null, anchor: parts[1] || null };
   }
+  function nameFromHash() { return hashParts().name; }
   window.addEventListener("popstate", function () {
-    var n = nameFromHash();
-    if (n && n !== current) navigate(n, false);
+    var hp = hashParts();
+    if (hp.name && hp.name !== current) navigate(hp.name, false, hp.anchor);
+    else if (hp.name && hp.anchor) scrollToAnchor(hp.anchor);
     else if (!window.location.hash && current !== "index") navigate("index", false);
   });
-  var initial = nameFromHash();
-  if (initial && initial !== "index") showView(initial);
+  var initialParts = hashParts();
+  if (initialParts.name && initialParts.name !== "index") {
+    showView(initialParts.name);
+    if (initialParts.anchor) window.setTimeout(function () { scrollToAnchor(initialParts.anchor); }, 80);
+  }
 
   /* ---------- スクロールで登場 ---------- */
   var revealEls = document.querySelectorAll(".rv, .rv-pop");
