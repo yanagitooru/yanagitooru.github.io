@@ -1,0 +1,1216 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="description" content="柳透（やなぎ とおる）公式ホームページ。VRChat関西部 部長／バーチャル道頓堀 企画者。大阪からメタバースと地域の魅力を発信する企画プロデューサーの公式サイト。" />
+<link rel="icon" href="data:," />
+<title>YANAGI TOORU Official</title>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-S0VG9QMN5B"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-S0VG9QMN5B');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=M+PLUS+Rounded+1c:wght@700;800&family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/site.css" />
+<style>
+/* ---------- TOP ヒーロー（大きなアバターは背面レイヤー、ロゴ・肩書き・SNSは常に前面） ---------- */
+.hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; overflow: hidden; }
+.hero-stage {
+  position: relative; flex: 1; width: 100%; max-width: 1280px; margin: 0 auto;
+  display: flex; flex-direction: column; align-items: center; padding: 22px 16px 2px;
+}
+.hero-pattern {
+  position: absolute; inset: -70px; z-index: 0; pointer-events: none;
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(255, 143, 171, 0.28), transparent 42%),
+    radial-gradient(circle at 84% 70%, rgba(255, 179, 198, 0.35), transparent 46%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='132' height='132' viewBox='0 0 132 132'><path d='M11 5.5 C14.5 9.5 17.2 11 20 11.6 C22.8 11 25.5 9.5 29 5.5 C35.5 11.5 37 20.5 33 29.5 C29.8 36.8 24.8 42.5 20 46.5 C15.2 42.5 10.2 36.8 7 29.5 C3 20.5 4.5 11.5 11 5.5 Z' transform='translate(16.4 10.7) scale(0.88)' fill='%23ff8fab' fill-opacity='0.28'/><path d='M11 5.5 C14.5 9.5 17.2 11 20 11.6 C22.8 11 25.5 9.5 29 5.5 C35.5 11.5 37 20.5 33 29.5 C29.8 36.8 24.8 42.5 20 46.5 C15.2 42.5 10.2 36.8 7 29.5 C3 20.5 4.5 11.5 11 5.5 Z' transform='translate(104 32) rotate(38) scale(0.55) translate(-20 -26)' fill='%23ffb3c6' fill-opacity='0.38'/><g transform='translate(79 79) scale(0.62)' fill='%23ff8fab' fill-opacity='0.22'><path d='M24 6c5.8 6.8 5.8 13.6 0 20.4C18.2 19.6 18.2 12.8 24 6z'/><path d='M24 6c5.8 6.8 5.8 13.6 0 20.4C18.2 19.6 18.2 12.8 24 6z' transform='rotate(72 24 24)'/><path d='M24 6c5.8 6.8 5.8 13.6 0 20.4C18.2 19.6 18.2 12.8 24 6z' transform='rotate(144 24 24)'/><path d='M24 6c5.8 6.8 5.8 13.6 0 20.4C18.2 19.6 18.2 12.8 24 6z' transform='rotate(216 24 24)'/><path d='M24 6c5.8 6.8 5.8 13.6 0 20.4C18.2 19.6 18.2 12.8 24 6z' transform='rotate(288 24 24)'/></g><circle cx='93.9' cy='93.9' r='2.1' fill='%23ffb703' fill-opacity='0.4'/><path d='M11 5.5 C14.5 9.5 17.2 11 20 11.6 C22.8 11 25.5 9.5 29 5.5 C35.5 11.5 37 20.5 33 29.5 C29.8 36.8 24.8 42.5 20 46.5 C15.2 42.5 10.2 36.8 7 29.5 C3 20.5 4.5 11.5 11 5.5 Z' transform='translate(22 106) rotate(-24) scale(0.4) translate(-20 -26)' fill='%23ff8fab' fill-opacity='0.26'/></svg>");
+  background-size: auto, auto, 132px 132px;
+  will-change: transform;
+  animation: hero-bg-drift 70s ease-in-out infinite alternate;
+}
+@keyframes hero-bg-drift {
+  from { background-position: 0 0, 0 0, 0 0; }
+  to { background-position: 30px 18px, -26px 22px, 66px 40px; }
+}
+.deco { position: absolute; z-index: 1; pointer-events: none; will-change: transform; }
+.deco svg { display: block; animation: deco-float 7.5s ease-in-out infinite; }
+@keyframes deco-float { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-13px) rotate(5deg); } }
+.hero-avatar { position: relative; z-index: 2; height: clamp(540px, 76svh, 900px); flex-shrink: 0; will-change: transform; pointer-events: none; }
+.hero-avatar-in { height: 100%; }
+.hero-avatar img {
+  height: 100%; width: auto; max-width: none;
+  filter: drop-shadow(0 10px 18px rgba(255, 143, 171, 0.55)) drop-shadow(0 26px 38px rgba(214, 51, 105, 0.32));
+  animation: avatar-float 8.5s ease-in-out infinite;
+}
+@keyframes avatar-float {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  50% { transform: translateY(-10px) scale(1.012, 1.02); }
+}
+.ground-shadow {
+  position: absolute; left: 50%; bottom: -14px; z-index: -1;
+  width: 62%; height: 30px; border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(190, 40, 95, 0.34), rgba(190, 40, 95, 0) 68%);
+  transform: translateX(-50%);
+  animation: ground-pulse 8.5s ease-in-out infinite;
+}
+@keyframes ground-pulse {
+  0%, 100% { transform: translateX(-50%) scaleX(1); opacity: 0.9; }
+  50% { transform: translateX(-50%) scaleX(0.86); opacity: 0.6; }
+}
+.hero-id { position: relative; z-index: 5; display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 100%; will-change: transform; margin-top: clamp(-210px, -24svh, -110px); }
+.hero-logo { width: min(300px, 82vw); aspect-ratio: 1606 / 1054; margin: 0; }
+.hero-logo img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 12px 22px rgba(214, 51, 105, 0.25)); }
+/* ローダー／カーテンのロゴも同じ比率で全体を表示 */
+.loader .l-logo, .curtain .c-logo img { height: auto; aspect-ratio: 1606 / 1054; }
+.hero-title { margin: 10px 0 0; font-weight: 700; line-height: 1.8; text-shadow: 0 0 10px rgba(255, 255, 255, 0.9), 0 0 22px rgba(255, 255, 255, 0.75), 0 1px 2px rgba(255, 255, 255, 0.9); }
+.hero-title .t1 { display: block; font-family: var(--pop-font); font-weight: 400; font-size: clamp(16px, 2vw, 19px); letter-spacing: 0.05em; color: var(--ink); }
+.hero-title .t2 { display: block; font-size: clamp(13px, 1.6vw, 14.5px); font-weight: 700; color: var(--ink-soft); }
+.hero-title .hl { background: linear-gradient(transparent 62%, var(--pink-soft) 62%); padding: 0 2px; }
+.hero-sns { margin-top: 14px; justify-content: center; }
+.hero [data-hero] { opacity: 0; transform: translateY(34px); animation: hero-up 1.4s var(--ease) forwards; animation-delay: calc(0.3s + var(--i, 0) * 0.22s); }
+@keyframes hero-up { to { opacity: 1; transform: none; } }
+/* オープニング再生中はヒーローの登場アニメーションを止めておき、幕が上がる瞬間から流れ始めるようにする */
+html.opening .hero [data-hero], html.opening .spot-banner { animation-play-state: paused; }
+/* 開幕演出を省略した訪問（動きを減らす設定）では、ヒーローをすぐ表示する */
+html.skip-open .hero [data-hero] { animation-delay: calc(0.12s + var(--i, 0) * 0.12s); }
+html.skip-open .spot-banner { animation-delay: 0.35s; }
+/* ---------- 注目企画バナー（ヒーロー左上／モバイルは肩書きの下へ回す） ---------- */
+.spot-banner {
+  position: absolute; top: 20px; left: 20px; z-index: 8;
+  display: flex; flex-direction: column; gap: 3px;
+  width: min(302px, 40vw);
+  background: rgba(255, 255, 255, 0.95);
+  border: 2.5px solid var(--salmon); border-radius: 20px;
+  padding: 14px 40px 13px 18px;
+  text-decoration: none; color: var(--ink);
+  box-shadow: 0 16px 32px rgba(214, 51, 105, 0.28);
+  animation: banner-in 1.3s var(--ease) 0.85s both;
+  transition: transform 0.32s var(--ease), box-shadow 0.32s var(--ease), border-color 0.32s;
+}
+.spot-banner::after {
+  content: ""; position: absolute; top: -15px; right: -11px; width: 42px; height: 42px;
+  background: var(--sakura) center / contain no-repeat; transform: rotate(18deg);
+  filter: drop-shadow(0 3px 5px rgba(214, 51, 105, 0.3)); pointer-events: none;
+}
+.spot-banner:hover { transform: translateY(-3px) rotate(-1deg); border-color: var(--pink-deep); box-shadow: 0 22px 40px rgba(214, 51, 105, 0.34); }
+.spot-banner { font-family: var(--head-font); }
+.spot-banner .sb-tag {
+  align-self: flex-start; background: linear-gradient(140deg, var(--salmon), var(--salmon-deep));
+  color: #fff; font-family: var(--head-font); font-weight: 800; font-size: 11px;
+  letter-spacing: 0.16em; padding: 4px 12px; border-radius: 999px; margin-bottom: 3px;
+  box-shadow: 0 6px 13px rgba(255, 111, 145, 0.4);
+}
+.spot-banner .sb-title { font-family: var(--head-font); font-weight: 800; font-size: 17.5px; line-height: 1.45; }
+.spot-banner .sb-meta { font-size: 12.5px; font-weight: 700; color: var(--ink-soft); line-height: 1.6; }
+.spot-banner .sb-go { font-size: 12.5px; font-weight: 900; color: var(--pink-deep); margin-top: 2px; }
+/* バナーの登場はスライドのみ（透明度は常時1）: オープニング再生中でもリンクが不可視にならないように */
+@keyframes banner-in { from { translate: -30px 0; } to { translate: 0 0; } }
+.hero-foot { position: relative; z-index: 4; }
+.hero-foot .wave { margin-bottom: -2px; }
+.hero-foot-band { background: #fff; padding: 2px 0 40px; }
+.hero-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 34px; padding: 8px 16px 18px; }
+.hero-nav a {
+  font-family: var(--en-font); font-weight: 700; font-size: clamp(17px, 2.6vw, 21px);
+  letter-spacing: 0.07em; color: var(--salmon-deep); text-decoration: none; padding: 6px 2px;
+  transition: transform 0.3s var(--ease), color 0.3s;
+}
+.hero-nav a:hover { color: var(--pink-deep); transform: translateY(-2px); }
+.hero-foot-mid { display: flex; flex-direction: column; align-items: center; gap: 15px; }
+/* ---------- TOP ヒーロー下の控えめな案内（最新NEWS／代表作／依頼ボタン） ---------- */
+.top-pick { padding-top: 6px; padding-bottom: 64px; }
+.top-pick .sub-h { margin-top: 34px; }
+.top-pick .news-list { gap: 14px; }
+.top-pick .news-card { padding: 18px 22px; }
+.top-pick .news-card h3 { font-size: clamp(15.5px, 2vw, 16.5px); }
+.top-news-more { position: relative; z-index: 5; margin: 34px 0 0; padding: 10px 2px 6px; line-height: 1.7; clear: both; }
+.top-news-more a { display: inline-block; position: relative; z-index: 6; padding: 8px 10px 8px 2px; min-height: 44px; }
+.top-cta { text-align: center; margin-top: 40px; }
+/* ---------- 代表的な仕事: 写真は元の4:3のまま自然に表示し、カードをコンパクトに ---------- */
+/* img の height 属性が表示ヒントとして効くと aspect-ratio が無効化され縦長になるため、height: auto で打ち消す（3枚とも原画は4:3なので切り取りなしで収まる） */
+.top-pick .works-grid .card { padding: 22px; }
+.top-pick .works-grid .card-photo {
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+  margin-bottom: 12px;
+}
+/* TOPの代表作カードからのアンカー遷移先（PORTFOLIO内） */
+#pr, #metta-omoro { scroll-margin-top: 20px; }
+@media (max-width: 620px) {
+  /* スマホは横スクロールにせず、代表作カードを縦に積んで全文が見えるようにする（site.css の grid-3 1カラム化に任せる） */
+  .top-pick .works-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+.hero-copy-note { font-family: var(--head-font); font-weight: 800; font-size: 12.5px; letter-spacing: 0.14em; color: var(--ink-soft); margin: 0; }
+@media (max-width: 900px) {
+  /* モバイルも同じ考え方: アバターは文字レイヤーの後ろに大きく、ロゴ・肩書き・SNSは前面 */
+  .hero-stage { padding-top: 30px; }
+  .hero-avatar { height: clamp(430px, 64svh, 700px); }
+  .hero-id { margin-top: clamp(-150px, -18svh, -80px); }
+  .hero-logo { width: min(248px, 68vw); }
+  .hero-sns .sns-btn { width: 42px; height: 42px; }
+  /* モバイル: バナーは左上を離れ、ロゴ・肩書き・SNSの下に置いて競合を避ける */
+  .spot-banner { position: relative; top: auto; left: auto; order: 3; width: min(340px, 88vw); margin: 22px 0 4px; animation-delay: 0.65s; }
+  .hero-foot-band { padding-bottom: 24px; }
+  .hero-nav { gap: 4px 22px; padding: 6px 12px 12px; }
+  .hero-nav a { font-size: 15.5px; }
+  .hero-foot-mid { gap: 10px; }
+  .deco { display: none; }
+}
+@media (max-width: 380px) {
+  /* 極小幅: ロゴとナビを一段小さくして端切れを防ぐ */
+  .hero-logo { width: min(224px, 72vw); }
+  .hero-nav { gap: 4px 16px; }
+  .hero-nav a { font-size: 14.5px; }
+  .hero-title .t2 { font-size: 12.5px; }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  /* 横向き・低丈の画面（スマホ横持ち等）: アバターとロゴ・肩書きを横並びにして1画面に収める */
+  .hero-stage { flex-direction: row; justify-content: center; align-items: center; gap: 5vw; padding: 12px 20px 0; }
+  .hero-avatar { height: min(88svh, 520px); }
+  .hero-id { margin-top: 0; margin-left: clamp(-90px, -7vw, -36px); }
+  .hero-logo { width: min(200px, 26vw); }
+  .hero-title { margin-top: 6px; }
+  .hero-sns { margin-top: 10px; }
+  .spot-banner { position: absolute; top: 10px; left: 12px; width: 236px; margin: 0; padding: 10px 30px 10px 14px; }
+  .spot-banner .sb-title { font-size: 15px; }
+  .spot-banner .sb-meta { display: none; }
+  .deco { display: none; }
+  .hero-foot-band { padding-bottom: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero [data-hero] { opacity: 1; transform: none; }
+  .hero-avatar img, .deco svg, .ground-shadow { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<div id="bg-wall" aria-hidden="true"></div>
+<canvas id="bg-particles" aria-hidden="true"></canvas>
+<div id="fx-layer" aria-hidden="true"></div>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="l-petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <img class="l-logo" src="assets/logo.png" alt="" width="1606" height="1054" />
+  <div class="l-avatar" aria-hidden="true"><img src="assets/avatar-cutout.png" alt="" width="959" height="1279" /></div>
+  <p class="l-name">柳透<span>YANAGI TOORU</span></p>
+  <p class="l-title"><span class="lt1">メタバース事業・企画プロデューサー</span><span class="lt2">VRChat関西部 部長／バーチャル道頓堀 企画者</span></p>
+  <div class="l-dots"><i></i><i></i><i></i></div>
+  <p class="l-skip">タップでスキップ</p>
+  <svg class="l-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,64 A72,30 0 0 0 144,64 A72,30 0 0 0 288,64 A72,30 0 0 0 432,64 A72,30 0 0 0 576,64 A72,30 0 0 0 720,64 A72,30 0 0 0 864,64 A72,30 0 0 0 1008,64 A72,30 0 0 0 1152,64 A72,30 0 0 0 1296,64 A72,30 0 0 0 1440,64 L1440,90 L0,90 Z" fill="#fff9fb"/></svg>
+</div>
+
+<div class="curtain" id="curtain" aria-hidden="true">
+  <svg viewBox="0 0 120 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 C35,16 35,34 0,50 C35,66 35,84 0,100 L120,100 L120,0 Z" fill="#ff8fab"/></svg>
+  <div class="c-logo"><img src="assets/logo.png" alt="" width="1606" height="1054" /></div>
+</div>
+
+<button class="menu-btn" id="menuBtn" aria-label="メニューを開く" aria-expanded="false">
+  <span class="mb-in"><span class="bars"><i></i><i></i><i></i></span>MENU</span>
+</button>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" aria-label="サイトメニュー">
+  <div class="d-who">
+    <img src="assets/avatar.jpg" alt="柳透のアバターアイコン" width="400" height="400" />
+    <div>
+      <div class="n">柳透</div>
+      <div class="r">YANAGI TOORU</div>
+    </div>
+  </div>
+  <nav>
+    <a href="index.html" aria-current="page"><span class="en">TOP</span><span class="jp">トップ</span></a>
+    <a href="news.html"><span class="en">NEWS</span><span class="jp">出演・団体ニュース</span></a>
+    <a href="profile.html"><span class="en">PROFILE</span><span class="jp">プロフィール</span></a>
+    <a href="portfolio.html"><span class="en">PORTFOLIO</span><span class="jp">実績・プロジェクト</span></a>
+    <a href="vrchat.html"><span class="en">VRChat</span><span class="jp">関西部のワールド</span></a>
+    <a href="contact.html"><span class="en">CONTACT</span><span class="jp">お問い合わせ</span></a>
+  </nav>
+  <div class="d-sns">
+    <div class="sns-row">
+      <a class="sns-btn" href="https://x.com/yanagi_tooru" target="_blank" rel="noopener" aria-label="X（@yanagi_tooru）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="sns-btn" href="https://www.youtube.com/@yanagitooru" target="_blank" rel="noopener" aria-label="YouTube チャンネル"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12s0-3.9-.5-5.7a2.94 2.94 0 0 0-2.07-2.07C18.6 4.75 12 4.75 12 4.75s-6.6 0-8.43.48A2.94 2.94 0 0 0 1.5 6.3C1 8.1 1 12 1 12s0 3.9.5 5.7a2.94 2.94 0 0 0 2.07 2.07c1.83.48 8.43.48 8.43.48s6.6 0 8.43-.48a2.94 2.94 0 0 0 2.07-2.07C23 15.9 23 12 23 12zM9.8 15.6V8.4l6.27 3.6z"/></svg></a>
+    </div>
+  </div>
+</aside>
+
+<div class="view" data-view="index">
+<header class="hero" data-parallax>
+  <div class="hero-stage">
+    <div class="hero-pattern" data-depth="4" data-sdepth="0.04" aria-hidden="true"></div>
+
+    <!-- ▼ 注目企画バナー: 宣伝したい企画が変わったら、このブロックの href・企画名・日付／会場だけを差し替える -->
+    <a class="spot-banner" href="https://vrkansai.com/" target="_blank" rel="noopener" aria-label="注目企画「VketReal in 関西 2027 Osaka」公式サイトへ（新しいタブで開きます）">
+      <span class="sb-tag">注目企画</span>
+      <span class="sb-title">VketReal in 関西 2027 Osaka</span>
+      <span class="sb-meta">2027年1月23日（土）｜大阪南港ATC 大阪デザイン振興プラザ</span>
+      <span class="sb-go">公式サイトはこちら →</span>
+    </a>
+    <!-- ▲ 注目企画バナー -->
+
+    <div class="deco" style="top:16%; left:14%;" data-depth="14" aria-hidden="true">
+      <svg width="46" height="46" viewBox="0 0 48 48"><g fill="#ff8fab"><path d="M24 6c5.8 6.8 5.8 13.6 0 20.4C18.2 19.6 18.2 12.8 24 6z"/><path d="M24 6c5.8 6.8 5.8 13.6 0 20.4C18.2 19.6 18.2 12.8 24 6z" transform="rotate(72 24 24)"/><path d="M24 6c5.8 6.8 5.8 13.6 0 20.4C18.2 19.6 18.2 12.8 24 6z" transform="rotate(144 24 24)"/><path d="M24 6c5.8 6.8 5.8 13.6 0 20.4C18.2 19.6 18.2 12.8 24 6z" transform="rotate(216 24 24)"/><path d="M24 6c5.8 6.8 5.8 13.6 0 20.4C18.2 19.6 18.2 12.8 24 6z" transform="rotate(288 24 24)"/></g><circle cx="24" cy="24" r="3.4" fill="#ffb703"/></svg>
+    </div>
+    <div class="deco" style="top:58%; left:6%;" data-depth="20" aria-hidden="true">
+      <svg width="38" height="38" viewBox="0 0 24 24"><path d="M12 2l2.6 6.9L22 9.3l-5.4 4.9L18.2 22 12 18.3 5.8 22l1.6-7.8L2 9.3l7.4-.4z" fill="#ffc2d4"/></svg>
+    </div>
+    <div class="deco" style="top:12%; right:12%;" data-depth="11" aria-hidden="true">
+      <svg width="34" height="34" viewBox="0 0 48 48"><g fill="#ffb3c6"><path d="M24 6c5.8 6.8 5.8 13.6 0 20.4C18.2 19.6 18.2 12.8 24 6z"/><path d="M24 6c5.8 6.8 5.8 13.6 0 20.4C18.2 19.6 18.2 12.8 24 6z" transform="rotate(72 24 24)"/><path d="M24 6c5.8 6.8 5.8 13.6 0 20.4C18.2 19.6 18.2 12.8 24 6z" transform="rotate(144 24 24)"/><path d="M24 6c5.8 6.8 5.8 13.6 0 20.4C18.2 19.6 18.2 12.8 24 6z" transform="rotate(216 24 24)"/><path d="M24 6c5.8 6.8 5.8 13.6 0 20.4C18.2 19.6 18.2 12.8 24 6z" transform="rotate(288 24 24)"/></g><circle cx="24" cy="24" r="3.4" fill="#ffb703"/></svg>
+    </div>
+
+    <div class="hero-avatar" data-depth="12" data-sdepth="-0.04">
+      <div class="hero-avatar-in" data-hero style="--i:0">
+        <img src="assets/avatar-cutout.png" alt="柳透のVRChatアバター全身像。オレンジ色の髪をツインのお団子に結い、薔薇の髪飾りと赤いリボンの和風ドレスを着てピースサインをしている" width="959" height="1279" fetchpriority="high" />
+      </div>
+      <span class="ground-shadow" aria-hidden="true"></span>
+    </div>
+
+    <div class="hero-id" data-depth="5">
+      <h1 class="hero-logo" data-hero style="--i:1">
+        <img src="assets/logo.png" alt="柳透 YANAGI TOORU ロゴ" width="1606" height="1054" />
+      </h1>
+      <p class="hero-title" data-hero style="--i:2">
+        <span class="t1">メタバース事業・企画プロデューサー</span>
+        <span class="t2"><span class="hl">VRChat関西部 部長</span>／<span class="hl">バーチャル道頓堀 企画者</span></span>
+      </p>
+      <div class="hero-sns sns-row">
+        <a class="sns-btn" href="https://x.com/yanagi_tooru" target="_blank" rel="noopener" aria-label="X（@yanagi_tooru）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a class="sns-btn" href="https://www.youtube.com/@yanagitooru" target="_blank" rel="noopener" aria-label="YouTube チャンネル"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12s0-3.9-.5-5.7a2.94 2.94 0 0 0-2.07-2.07C18.6 4.75 12 4.75 12 4.75s-6.6 0-8.43.48A2.94 2.94 0 0 0 1.5 6.3C1 8.1 1 12 1 12s0 3.9.5 5.7a2.94 2.94 0 0 0 2.07 2.07c1.83.48 8.43.48 8.43.48s6.6 0 8.43-.48a2.94 2.94 0 0 0 2.07-2.07C23 15.9 23 12 23 12zM9.8 15.6V8.4l6.27 3.6z"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+</header>
+
+<main class="wrap page-main top-pick">
+  <h2 class="sub-h rv">頼めること</h2>
+  <div class="card rv">
+    <ul class="work-list">
+      <li>VRChat／メタバースのワールドや施策の企画・プロデュース</li>
+      <li>リアル×バーチャルのイベント企画・運営、現場統括</li>
+      <li>広報・PR（プレスリリース執筆、メディア対応、広報企画）</li>
+      <li>コミュニティとの連携やVR体験会の企画</li>
+      <li>登壇・講演</li>
+    </ul>
+    <p style="margin-top:20px;"><a class="btn btn-primary" href="contact.html">お仕事のご依頼はこちら</a></p>
+    <p class="small" style="margin-top:14px; color:var(--ink-soft);">企画の相談だけでも大丈夫です。通常2〜3日以内に返信します。<br /><a href="https://docs.google.com/forms/d/e/1FAIpQLSeoZAgj-Nj5YMeIHHSjstCXWg_t9gfMLROgEUipXy2bf--3sg/viewform" target="_blank" rel="noopener">フォームで相談する →</a></p>
+  </div>
+
+  <h2 class="sub-h rv">最新のお知らせ</h2>
+  <div class="news-list">
+    <article class="news-card rv">
+      <span class="date-pill">2026.12.11</span>
+      <div class="body">
+        <span class="cat">登壇・出演</span>
+        <h3><a href="news.html#news-dj-anime">DJアニメくん 第10話（VRChat）— 出演DJ</a></h3>
+      </div>
+    </article>
+    <article class="news-card rv" style="--d:0.08s">
+      <span class="date-pill">2026.11.20</span>
+      <div class="body">
+        <span class="cat">主催・参画企画</span>
+        <h3><a href="news.html#news-jsf">Japan Spatial Forum Osaka 2026（なんばスカイオ）— プロデューサー</a></h3>
+      </div>
+    </article>
+    <article class="news-card rv" style="--d:0.16s">
+      <span class="date-pill">2026.07.18</span>
+      <div class="body">
+        <span class="cat">主催・参画企画</span>
+        <h3><a href="news.html#news-metta">メッタおもろ祭り（グラングリーン大阪 Blooming Camp）</a></h3>
+      </div>
+    </article>
+  </div>
+  <p class="top-news-more"><a href="news.html">お知らせ一覧は NEWS へ →</a></p>
+
+  <h2 class="sub-h rv">代表的な仕事</h2>
+  <div class="grid-3 works-grid">
+    <div class="card rv" style="--d:0s">
+      <span class="tag">VRChat</span>
+      <img class="card-photo" src="assets/dotonbori-glico.jpg" alt="VRChatワールド「バーチャル道頓堀」の風景。グリコサイン風の看板と提灯が並ぶ夜の道頓堀" width="738" height="286" loading="lazy" />
+      <h3>バーチャル道頓堀</h3>
+      <p>大阪・道頓堀をVRChat上に再現したワールドの企画者。VRChat関西部プロデュース。</p>
+      <p><a href="vrchat.html">VRChatページで見る →</a></p>
+    </div>
+    <div class="card rv" style="--d:0.08s">
+      <span class="tag teal">イベント</span>
+      <h3>Japan Spatial Forum Osaka 2026</h3>
+      <p>2026年11月20日、なんばスカイオで開催された空間・メタバース領域のイベント。プロデューサーを務めました。</p>
+      <p><a href="portfolio.html#jsf">PORTFOLIOで見る →</a></p>
+    </div>
+    <div class="card rv" style="--d:0.16s">
+      <span class="tag sun">広報・PR</span>
+      <h3>広報・PR</h3>
+      <p>VketRealや「推しの間」などで広報を担当し、プレスリリースの執筆やメディア対応を行ってきました。</p>
+      <p><a href="portfolio.html#pr">PORTFOLIOで見る →</a></p>
+    </div>
+  </div>
+
+  <div class="top-cta rv">
+    <a class="btn btn-primary" href="contact.html">お仕事のご依頼はこちら</a>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,64 A72,30 0 0 0 144,64 A72,30 0 0 0 288,64 A72,30 0 0 0 432,64 A72,30 0 0 0 576,64 A72,30 0 0 0 720,64 A72,30 0 0 0 864,64 A72,30 0 0 0 1008,64 A72,30 0 0 0 1152,64 A72,30 0 0 0 1296,64 A72,30 0 0 0 1440,64 L1440,90 L0,90 Z" fill="#ff8fab"/></svg>
+  <div class="foot-band">
+    <div class="wrap">
+      <nav class="foot-nav" aria-label="サイトメニュー">
+        <a href="index.html">TOP</a>
+        <a href="news.html">NEWS</a>
+        <a href="profile.html">PROFILE</a>
+        <a href="portfolio.html">PORTFOLIO</a>
+        <a href="vrchat.html">VRChat</a>
+        <a href="contact.html">CONTACT</a>
+      </nav>
+      <div class="foot-mid">
+        <div class="sns-row">
+          <a class="sns-btn light" href="https://x.com/yanagi_tooru" target="_blank" rel="noopener" aria-label="X（@yanagi_tooru）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a class="sns-btn light" href="https://www.youtube.com/@yanagitooru" target="_blank" rel="noopener" aria-label="YouTube チャンネル"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12s0-3.9-.5-5.7a2.94 2.94 0 0 0-2.07-2.07C18.6 4.75 12 4.75 12 4.75s-6.6 0-8.43.48A2.94 2.94 0 0 0 1.5 6.3C1 8.1 1 12 1 12s0 3.9.5 5.7a2.94 2.94 0 0 0 2.07 2.07c1.83.48 8.43.48 8.43.48s6.6 0 8.43-.48a2.94 2.94 0 0 0 2.07-2.07C23 15.9 23 12 23 12zM9.8 15.6V8.4l6.27 3.6z"/></svg></a>
+        </div>
+        <p class="foot-copy">© YANAGI TOORU</p>
+      </div>
+    </div>
+  </div>
+</footer>
+</div>
+
+<div class="view" data-view="news" hidden>
+<header class="page-head">
+  <div class="wrap head-inner">
+    <h1 class="head-en">NEWS</h1>
+    <p class="head-jp">出演イベント・団体ニュース</p>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,64 A72,30 0 0 0 144,64 A72,30 0 0 0 288,64 A72,30 0 0 0 432,64 A72,30 0 0 0 576,64 A72,30 0 0 0 720,64 A72,30 0 0 0 864,64 A72,30 0 0 0 1008,64 A72,30 0 0 0 1152,64 A72,30 0 0 0 1296,64 A72,30 0 0 0 1440,64 L1440,90 L0,90 Z" fill="#fff9fb"/></svg>
+</header>
+
+<main class="wrap page-main">
+  <p class="lead rv">柳透が出演したイベントと、主催・参画した企画、関わっている団体（VRChat関西部、イマーシブクラウド、VketReal in 関西実行委員会など）からのニュースをまとめています。メディア掲載・プレスリリースの記録は <a href="profile.html">PROFILEページ</a> の末尾に載せています。</p>
+
+  <div class="news-list" style="margin-top:28px;">
+
+    <article class="news-card rv" id="news-vketreal">
+      <span class="date-pill">2027.01.23</span>
+      <div class="body">
+        <span class="cat">主催・参画企画</span>
+        <h3><a href="https://vrkansai.com/" target="_blank" rel="noopener">VketReal in 関西 2027 Osaka</a></h3>
+        <p>2027年1月23日、大阪南港ATC 大阪デザイン振興プラザで開催される「VketReal in 関西 2027 Osaka」。柳透は「VketReal in 関西 実行副委員長」（2名体制）として運営に参画します。主催はVketReal in 関西実行委員会。公式サイト: <a href="https://vrkansai.com/" target="_blank" rel="noopener">vrkansai.com</a></p>
+      </div>
+    </article>
+
+    <article class="news-card rv" id="news-dj-anime">
+      <span class="date-pill">2026.12.11</span>
+      <div class="body">
+        <span class="cat">登壇・出演</span>
+        <h3>DJアニメくん 第10話（VRChat）</h3>
+        <p>2026年12月11日（金）21:00から、VRChatで開催されるアニソンDJイベント「DJアニメくん」第10話。会場はGroup+（VMOTIO.8042）。柳透は出演DJとして、3rd DJ（22:20〜23:00）を務めます。</p>
+      </div>
+    </article>
+
+    <article class="news-card rv">
+      <span class="date-pill">2026.11.27</span>
+      <div class="body">
+        <span class="cat">登壇・出演</span>
+        <h3>アースクリーン Vol.2</h3>
+        <p>2026年11月27日開催の「アースクリーン Vol.2」に出演しました。</p>
+      </div>
+    </article>
+
+    <article class="news-card rv" id="news-jsf">
+      <span class="date-pill">2026.11.20</span>
+      <div class="body">
+        <span class="cat">主催・参画企画</span>
+        <h3>Japan Spatial Forum Osaka 2026（なんばスカイオ）</h3>
+        <p>2026年11月20日、なんばスカイオで開催された「Japan Spatial Forum Osaka 2026」。柳透はプロデューサーを務めました。</p>
+      </div>
+    </article>
+
+    <article class="news-card rv" id="news-metta">
+      <span class="date-pill">2026.07.18</span>
+      <div class="body">
+        <span class="cat">主催・参画企画</span>
+        <h3><a href="https://note.com/mechameta/n/ncccb5a15b4f9" target="_blank" rel="noopener">メッタおもろ祭り（グラングリーン大阪 Blooming Camp）</a></h3>
+        <p>VRChat関西部として企画・運営に参加（出展も）している企画「メッタおもろ祭り」。グラングリーン大阪 Blooming Campで開催された回に「めっちゃ騒いじゃOSAKA」として出展し、終了後にはVRChat関西部部長・柳透の一日店長DAYを実施。同年9月21〜22日のアメリカ村開催回にも出演者として名を連ねています。</p>
+      </div>
+    </article>
+
+    <article class="news-card rv">
+      <span class="date-pill">2026.01.31</span>
+      <div class="body">
+        <span class="cat">登壇・出演</span>
+        <h3>世界遺産deバーチャルLIVE！富岡製糸場</h3>
+        <p>「世界遺産deバーチャルLIVE！富岡製糸場 By LEAFshade」に、トークライブ出演しました。</p>
+      </div>
+    </article>
+
+    <article class="news-card rv">
+      <span class="date-pill">2025.12.20</span>
+      <div class="body">
+        <span class="cat">主催・参画企画</span>
+        <h3>メタのみ × メタとら</h3>
+        <p>リアル交流イベント「メタのみ × メタとら」（大阪・梅田）を主催し、企画立案から当日運営まで担当しました。</p>
+      </div>
+    </article>
+
+    <article class="news-card rv">
+      <span class="date-pill">2025.10.27</span>
+      <div class="body">
+        <span class="cat">主催・参画企画</span>
+        <h3>大阪・関西万博の思い出を語る会</h3>
+        <p>万博会場で撮影した360度映像をもとに、VRChat関西部の主催で「大阪・関西万博の思い出を語る会」を開きました。</p>
+      </div>
+    </article>
+
+    <article class="news-card rv">
+      <span class="date-pill">2025.10</span>
+      <div class="body">
+        <span class="cat">団体ニュース</span>
+        <h3>イマーシブクラウド × 小学館コラボ — マダミスアプリ「ウズ」新作シナリオをリリース</h3>
+        <p>マダミスアプリ「ウズ」の「マダマダのマダミスコレクション」第1弾として、完全オリジナル作品「旧校舎肝試し殺人事件」のシナリオをイマーシブクラウドが担当し、リリースしました。</p>
+      </div>
+    </article>
+
+    <article class="news-card rv">
+      <span class="date-pill">2025.08.30</span>
+      <div class="body">
+        <span class="cat">主催・参画企画</span>
+        <h3>限界GENkaigi 2025 in Osaka（グラングリーン大阪 Blooming Camp）</h3>
+        <p>VRChat発の技術コミュニティ「エンジニア集会」の初リアル開催。VRChat関西部として参加・運営に協力しました。</p>
+      </div>
+    </article>
+
+    <article class="news-card rv">
+      <span class="date-pill">2025.05.30–06.01</span>
+      <div class="body">
+        <span class="cat">登壇・出演</span>
+        <h3><a href="https://vr-lifemagazine.com/spiceofvrinks2-report/" target="_blank" rel="noopener">Spice Of VRinks II（VRChat）</a></h3>
+        <p>第九会場に『イマーシブクラウド』から柳透が登壇。</p>
+      </div>
+    </article>
+
+    <article class="news-card rv">
+      <span class="date-pill">2025.03.21</span>
+      <div class="body">
+        <span class="cat">登壇・出演</span>
+        <h3>くらよしヨコスカコラボ集会</h3>
+        <img class="news-thumb" src="assets/news-kurayoshi.jpg" alt="VRChatで開かれた「くらよしヨコスカコラボ集会」の会場にアバターが集まった様子" width="787" height="332" loading="lazy" />
+        <p>倉吉市主催・横須賀市共催の自治体公式イベントに、日本酒の解説役として特別ゲスト登壇しました。</p>
+      </div>
+    </article>
+
+    <article class="news-card rv">
+      <span class="date-pill">2025.03.15</span>
+      <div class="body">
+        <span class="cat">登壇・出演</span>
+        <h3><a href="https://www.ritsumei.ac.jp/research/rcds/file/IRIS4_flyer.pdf" target="_blank" rel="noopener">立命館大学メタバース教育研究会 IRIS 第4回</a></h3>
+        <p>ピッチに登壇しました。</p>
+      </div>
+    </article>
+
+    <article class="news-card rv">
+      <span class="date-pill">2025.02.01</span>
+      <div class="body">
+        <span class="cat">主催・参画企画</span>
+        <h3>DMレンジャーズオフ会 in 大阪（心斎橋 club JOULE）</h3>
+        <p>2025年2月1日に開催された「DMレンジャーズオフ会 in 大阪」に、VRChat関西部としてブース出展しました。</p>
+      </div>
+    </article>
+
+    <article class="news-card rv">
+      <span class="date-pill">2024.06.24</span>
+      <div class="body">
+        <span class="cat">主催・参画企画</span>
+        <h3>関西部 × バーチャル養父</h3>
+        <p>VRChat関西部の定期交流会で、兵庫県・バーチャル養父市を観光するツアーを主催しました。告知ポスターは養父市役所にも掲示されました。</p>
+      </div>
+    </article>
+
+    <article class="news-card rv">
+      <span class="date-pill">進行中</span>
+      <div class="body">
+        <span class="cat">主催・参画企画</span>
+        <h3>めっちゃメタバースOSAKA</h3>
+        <p>柳透が主催するイベントとして出演。本人のポートフォリオに「進行中」の企画として記載されています。</p>
+      </div>
+    </article>
+
+    <article class="news-card rv">
+      <span class="date-pill">2024</span>
+      <div class="body">
+        <span class="cat">主催・参画企画</span>
+        <h3><a href="https://note.com/mucuro_kikaku/n/n7db3eba069a0" target="_blank" rel="noopener">VketReal in 関西</a></h3>
+        <p>柳透が関西側の運営に参画する企画。株式会社HIKKY在籍時にVketReal側の広報PR・ユーザーコミュニケーションを担当し、VketReal 2024 summerの大阪会場では現場統括を務めました。</p>
+      </div>
+    </article>
+
+    <article class="news-card rv">
+      <span class="date-pill">2023.12</span>
+      <div class="body">
+        <span class="cat">主催・参画企画</span>
+        <h3>VRC全国地方集会「おいでよぼくらのまち」</h3>
+        <p>2023年12月9日〜17日に開催された「VRC全国地方集会」に、共同主催として参画しました。</p>
+      </div>
+    </article>
+
+    <article class="news-card rv">
+      <span class="date-pill">2023.09</span>
+      <div class="body">
+        <span class="cat">主催・参画企画</span>
+        <h3>バーチャル道頓堀ダイブ集会</h3>
+        <p>阪神のリーグ優勝時、VRChat関西部として会場を提供し、柳透は部長として当日の進行を主導しました。同時接続は、リーグ優勝時（2023年9月）に300人以上（主催者談）、日本一決定時（同年11月）に170人が集まりました。</p>
+      </div>
+    </article>
+
+    <article class="news-card rv">
+      <span class="date-pill">2022.12.10</span>
+      <div class="body">
+        <span class="cat">登壇・出演</span>
+        <h3><a href="https://xram.connpass.com/event/261514/" target="_blank" rel="noopener">VRKyougi 2022（XR Kaigi関連）</a></h3>
+        <p>発表No.058「VRC関西部で地方アピール」VRChat関西部（ジャンル: イベント運営・PR）。</p>
+      </div>
+    </article>
+
+    <article class="news-card rv">
+      <span class="date-pill">2022.10</span>
+      <div class="body">
+        <span class="cat">主催・参画企画</span>
+        <h3>enjoy 吟醸酒フェア</h3>
+        <p>「enjoy 吟醸酒フェア」で、VRChat会場を担当しました。</p>
+      </div>
+    </article>
+
+    <article class="news-card rv">
+      <span class="date-pill">2022.07</span>
+      <div class="body">
+        <span class="cat">主催・参画企画</span>
+        <h3>バーチャルOKINAWA × バーチャル道頓堀 合同ツアー</h3>
+        <p>バーチャルOKINAWAとバーチャル道頓堀の合同ツアーを共催しました（2週連続で開催）。</p>
+      </div>
+    </article>
+
+    <article class="news-card rv">
+      <span class="date-pill">2020.09.18</span>
+      <div class="body">
+        <span class="cat">主催・参画企画</span>
+        <h3>VRCオンライン日本酒試飲会</h3>
+        <img class="news-thumb" src="assets/news-sake-tasting.jpg" alt="VRChatで開かれた「VRCオンライン日本酒試飲会」の会場の様子" width="384" height="208" loading="lazy" />
+        <p>玉乃光酒造の協賛で開いたオンライン日本酒試飲会を主催しました。</p>
+      </div>
+    </article>
+
+    <article class="news-card rv">
+      <span class="date-pill">2020.01.11</span>
+      <div class="body">
+        <span class="cat">主催・参画企画</span>
+        <h3>VRChat大規模オフ会 in 大阪</h3>
+        <p>道頓堀「RUANG」で開催し、来場130名。主催を務めました。翌日にはVR機器体験会も開きました。</p>
+      </div>
+    </article>
+
+    <article class="news-card rv">
+      <span class="date-pill">2019.05.02</span>
+      <div class="body">
+        <span class="cat">主催・参画企画</span>
+        <h3>VRC大規模オフ会 in 東京</h3>
+        <p>参加102人。関西のVRChatユーザーを集める企画の始まりとなった大規模オフ会を主催しました。</p>
+      </div>
+    </article>
+
+    <article class="news-card rv">
+      <span class="date-pill">2018〜毎年</span>
+      <div class="body">
+        <span class="cat">主催・参画企画</span>
+        <h3>日本酒の日 VRChat飲み会</h3>
+        <p>毎年10月1日の「日本酒の日」に合わせて、2018年から毎年VRChatで開催している日本酒の飲み会。主催を務めています。</p>
+      </div>
+    </article>
+  </div>
+
+  
+</main>
+
+<footer class="site-foot">
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,64 A72,30 0 0 0 144,64 A72,30 0 0 0 288,64 A72,30 0 0 0 432,64 A72,30 0 0 0 576,64 A72,30 0 0 0 720,64 A72,30 0 0 0 864,64 A72,30 0 0 0 1008,64 A72,30 0 0 0 1152,64 A72,30 0 0 0 1296,64 A72,30 0 0 0 1440,64 L1440,90 L0,90 Z" fill="#ff8fab"/></svg>
+  <div class="foot-band">
+    <div class="wrap">
+      <nav class="foot-nav" aria-label="サイトメニュー">
+        <a href="index.html">TOP</a>
+        <a href="news.html">NEWS</a>
+        <a href="profile.html">PROFILE</a>
+        <a href="portfolio.html">PORTFOLIO</a>
+        <a href="vrchat.html">VRChat</a>
+        <a href="contact.html">CONTACT</a>
+      </nav>
+      <div class="foot-mid">
+        <div class="sns-row">
+          <a class="sns-btn light" href="https://x.com/yanagi_tooru" target="_blank" rel="noopener" aria-label="X（@yanagi_tooru）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a class="sns-btn light" href="https://www.youtube.com/@yanagitooru" target="_blank" rel="noopener" aria-label="YouTube チャンネル"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12s0-3.9-.5-5.7a2.94 2.94 0 0 0-2.07-2.07C18.6 4.75 12 4.75 12 4.75s-6.6 0-8.43.48A2.94 2.94 0 0 0 1.5 6.3C1 8.1 1 12 1 12s0 3.9.5 5.7a2.94 2.94 0 0 0 2.07 2.07c1.83.48 8.43.48 8.43.48s6.6 0 8.43-.48a2.94 2.94 0 0 0 2.07-2.07C23 15.9 23 12 23 12zM9.8 15.6V8.4l6.27 3.6z"/></svg></a>
+        </div>
+        <p class="foot-copy">© YANAGI TOORU</p>
+      </div>
+    </div>
+  </div>
+</footer>
+</div>
+
+<div class="view" data-view="profile" hidden>
+<header class="page-head">
+  <div class="wrap head-inner">
+    <h1 class="head-en">PROFILE</h1>
+    <p class="head-jp">プロフィール</p>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,64 A72,30 0 0 0 144,64 A72,30 0 0 0 288,64 A72,30 0 0 0 432,64 A72,30 0 0 0 576,64 A72,30 0 0 0 720,64 A72,30 0 0 0 864,64 A72,30 0 0 0 1008,64 A72,30 0 0 0 1152,64 A72,30 0 0 0 1296,64 A72,30 0 0 0 1440,64 L1440,90 L0,90 Z" fill="#fff9fb"/></svg>
+</header>
+
+<main class="wrap page-main">
+  <p class="lead rv">
+    <strong>柳透は、企業・自治体・コミュニティの間に入って、メタバースとイベントの企画を“実施できる形”にして、現場まで運ぶプロデューサーです。</strong><br />
+    大阪を拠点に、メタバース／VRChatを軸とした企画・広報・コミュニティ運営に携わるプロデューサー。
+    公共図書館の司書、食品・酒類業界の専門紙の記者を経て、バーチャルの世界へ。2022年3月にVRChatワールド「バーチャル道頓堀」を企画・公開し、
+    PANORA、MoguLive、東洋経済オンラインなど多数のメディアで紹介されました。2025年1月1日にはVTuberとしてもデビューし、
+    VRChatから大阪・関西の情報を届けています。
+  </p>
+
+  <figure class="feature-photo rv" style="max-width:340px; margin-top:28px;">
+    <img src="assets/profile-portrait.jpg" alt="柳透のVRChatアバター立ち絵。オレンジ色の髪をツインのお団子に結い、薔薇の髪飾りと赤いリボンの和風ドレス姿でピースサインをしている" width="468" height="637" loading="lazy" style="aspect-ratio:468/637; height:auto;" />
+    <figcaption>柳透のVRChatアバター</figcaption>
+  </figure>
+
+  <div class="stats rv" style="margin-top:30px;" role="list" aria-label="主な数字">
+    <div class="stat" role="listitem">
+      <div class="num"><span class="pre">約</span><span data-count="2.6" data-dec="1">0</span><small>万人</small></div>
+      <div class="lbl">X（@yanagi_tooru）フォロワー</div>
+    </div>
+    <div class="stat" role="listitem">
+      <div class="num"><span data-count="2659">0</span><small>名</small></div>
+      <div class="lbl">VRChat関西部 VRChatグループ人数／Discord 1,177名（2026年12月現在）</div>
+    </div>
+    <div class="stat" role="listitem">
+      <div class="num"><span data-count="7">0</span><small>万回以上</small></div>
+      <div class="lbl">バーチャル道頓堀 累計訪問数（お気に入り5,276件）</div>
+    </div>
+    <div class="stat" role="listitem">
+      <div class="num"><span data-count="5">0</span><small>回</small></div>
+      <div class="lbl">PR TIMES「旬速」1位 通算</div>
+    </div>
+  </div>
+
+  <h2 class="sub-h rv">DATA</h2>
+  <div class="rv">
+  <table class="data-table">
+    <tr>
+      <th>メタ大阪</th>
+      <td>現在の本業。メタ大阪に所属し、音楽イベント「XNAMBA PARTY」の企画・運営や、「Japan Spatial Forum」のプロデューサーなどに携わっています。</td>
+    </tr>
+    <tr>
+      <th>VRChat関西部 部長（コミュニティの代表）</th>
+      <td>関西のVRChatユーザーコミュニティ「VRChat関西部」の部長（コミュニティの代表）。2019年から関西のVRChatコミュニティづくりを続け、2021年8月にVRChat関西部を立ち上げました。定期交流会やコラボツアー、地域連携イベントを運営しています。</td>
+    </tr>
+    <tr>
+      <th>バーチャル道頓堀 企画者</th>
+      <td>VRChatワールド「Virtual Dotonbori in OSAKA」の企画者。2022年3月に公開し、VRChat関西部のメンバー約20名で制作。企画・ディレクション・進行管理・広報を担当しました。</td>
+    </tr>
+    <tr>
+      <th>大阪・関西万博</th>
+      <td>2025年の大阪・関西万博では、バーチャル万博内の2空間の制作PMと、リアル会場のVR機器6台の導入を担当しました。4名のチームで進め、公開後約2か月間の対応まで行いました。詳しくは <a href="portfolio.html">PORTFOLIO</a> にまとめています。</td>
+    </tr>
+    <tr>
+      <th>「推しの間」プロデューサー</th>
+      <td>VTuberとの1on1体験「推しの間」のプロデューサー。プロジェクトの詳細は <a href="portfolio.html">PORTFOLIO</a>、プレスリリースの記録は下記のメディア掲載欄にまとめています。</td>
+    </tr>
+    <tr>
+      <th>VketReal in 関西 実行副委員長</th>
+      <td>2027年1月23日に大阪南港ATC 大阪デザイン振興プラザで開催される「VketReal in 関西 2027 Osaka」の実行副委員長（2名体制）を務めます。主催はVketReal in 関西実行委員会。</td>
+    </tr>
+    <tr>
+      <th>イマーシブクラウド 代表</th>
+      <td>VRマーダーミステリー団体「イマーシブクラウド」の代表（2025年1月〜）。運営31名で20作品を扱い、月平均約12公演を行っています。</td>
+    </tr>
+    <tr>
+      <th>広報PR（HIKKY）</th>
+      <td>株式会社HIKKYで広報PR・ユーザーコミュニケーションを担当（2024年2月〜2025年8月、業務委託）。主にVketReal側の広報PRとUGC施策を手がけ、VketReal 2024 summer大阪会場では現場統括を務めました。広報実績の詳細は <a href="portfolio.html#pr">PORTFOLIOの広報・PR実績</a> にまとめています。</td>
+    </tr>
+    <tr>
+      <th>経歴</th>
+      <td>公共図書館（司書）→ 食品・酒類業界の専門紙の記者を約9年（2015年〜2024年1月。取材・執筆・撮影・広告営業）→ 株式会社HIKKY 広報PR（2024年2月〜2025年8月、業務委託）と歩み、メタバースの企画・広報へ。個人事業主「柳透」としての活動は2019年5月から続けています。日本酒をはじめとする「酒」の発信も続けています。</td>
+    </tr>
+    <tr>
+      <th>拠点</th>
+      <td>大阪府大阪市</td>
+    </tr>
+  </table>
+  </div>
+
+  <h2 class="sub-h rv">強み</h2>
+  <div class="grid-2">
+    <div class="card rv" style="--d:0s">
+      <h3>当事者として現場を知っている</h3>
+      <p>2018年からVRChatで活動（初めて触れたのは2017年）し、VRChat歴8年。2019年から関西のVRChatコミュニティづくりを続け、ユーザーの気持ちが分かる。</p>
+    </div>
+    <div class="card rv" style="--d:0.08s">
+      <h3>企画で終わらせない</h3>
+      <p>企画→制作進行→広報→集客→当日の運営まで一人でつなげられる。大阪・関西万博では、バーチャル万博内の2空間の制作PMと、リアル会場のVR機器導入を担当。</p>
+    </div>
+    <div class="card rv" style="--d:0s">
+      <h3>広報で結果を出す</h3>
+      <p>プレスリリースの反響をランキング実績として示せる広報ができます（実績の詳細はPORTFOLIOへ）。</p>
+    </div>
+    <div class="card rv" style="--d:0.08s">
+      <h3>人と組織をつなぐ</h3>
+      <p>企業・自治体・クリエイターの間に立ち、協賛や共催の座組みを作れる。</p>
+    </div>
+  </div>
+
+  <h2 class="sub-h rv">できること</h2>
+  <div class="card rv">
+    <p>メタバース／VRChatの<strong>企画立案・体験設計</strong>、新聞記者・ライター出身の<strong>広報・PR</strong>、大規模な<strong>コミュニティ運営</strong>、そして<strong>イベント運営・登壇</strong>まで。バーチャルとリアルの両現場で、「人が集まる場」をつくります。</p>
+    <p style="margin-top:18px;"><a class="btn btn-primary" href="portfolio.html">実績・プロジェクトの詳細は PORTFOLIO へ</a></p>
+  </div>
+
+  <h2 class="sub-h rv">こんなお仕事を頼めます</h2>
+  <div class="card rv">
+    <ul class="work-list">
+      <li>VRChat／メタバースのワールドや施策の企画・プロデュース</li>
+      <li>リアル×バーチャルのイベント企画・運営、現場統括</li>
+      <li>広報・PR（プレスリリース執筆、メディア対応、広報企画）</li>
+      <li>コミュニティとの連携やVR体験会の企画</li>
+      <li>登壇・講演</li>
+    </ul>
+    <p style="margin-top:20px;"><strong>ご相談から実施までの流れ</strong><br />
+    ①お問い合わせ（XのDM／メール）→ ②ヒアリングと企画のご提案 → ③制作・準備の進行 → ④当日の実施・運営 → ⑤振り返りとご報告。企画の壁打ち段階からのご相談も歓迎です。</p>
+    <p><strong>対応範囲</strong><br />
+    大阪を拠点に活動しています。現地での実施は関西一円を中心に対応し、企画・広報などのオンラインで進められるご相談は地域を問わず対応可能です。</p>
+    <p style="margin-top:22px;"><a class="btn btn-primary" href="contact.html">お仕事のご依頼は CONTACT へ</a></p>
+  </div>
+
+
+  <h2 class="sub-h rv">これまでの主な企画・出演</h2>
+  <div class="card rv">
+    <ul class="work-list">
+      <li><strong>日本酒の日 VRChat飲み会</strong>（2018年10月1日から毎年開催、主催）</li>
+      <li><strong>VRC大規模オフ会 in 東京</strong>（2019年5月2日、参加102人、主催）</li>
+      <li><strong>VRChat大規模オフ会 in 大阪</strong>（2020年1月11日、道頓堀「RUANG」、来場130名、主催。翌日1月12日にVR機器体験会）</li>
+      <li><strong>VRCオンライン日本酒試飲会</strong>（2020年9月18日、玉乃光酒造の特別協賛、主催）</li>
+      <li><strong>enjoy 吟醸酒フェア</strong>（2022年10月、VRChat会場を担当）</li>
+      <li><strong>バーチャルOKINAWA × バーチャル道頓堀 合同ツアー</strong>（2022年7月、2週連続で開催、共催）</li>
+      <li><strong>VRC全国地方集会「おいでよぼくらのまち」</strong>（2023年12月9日〜17日、共同主催）</li>
+      <li><strong>道頓堀ダイブ集会</strong>（2023年9月14日）</li>
+      <li><strong>バーチャル養父</strong>（2024年6月24日、VRChat関西部の定期交流会でバーチャル養父市を観光）</li>
+      <li><strong>DMレンジャーズオフ会 in 大阪</strong>（2025年2月1日、club JOULE、VRChat関西部がブース出展）</li>
+      <li><strong>IRIS 第4回</strong>（2025年3月15日、東洋学園大学 本郷キャンパス＋オンライン、ピッチに登壇）</li>
+      <li><strong>メタのみ × メタとら</strong>（2025年12月20日、大阪・梅田、主催）</li>
+      <li><strong>富岡製糸場『世界遺産deバーチャルLIVE！富岡製糸場 By LEAFshade』</strong>（2026年1月31日、トークライブに出演）</li>
+      <li><strong>アースクリーン Vol.2</strong>（2026年11月27日、出演）</li>
+    </ul>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:20px;">
+      <img class="news-thumb" style="max-width:none; margin:0;" src="assets/osaka-offkai-venue.jpg" alt="2020年「VRChat大規模オフ会 in 大阪」と連動したVRChat会場の様子" width="384" height="216" loading="lazy" />
+      <img class="news-thumb" style="max-width:none; margin:0;" src="assets/osaka-offkai-poster.jpg" alt="2020年「VRChat大規模オフ会 in 大阪」の告知画像" width="384" height="216" loading="lazy" />
+    </div>
+    <p class="small muted" style="margin-top:10px;">2020年1月「VRChat大規模オフ会 in 大阪」のVRChat会場（左）と告知画像（右）</p>
+  </div>
+
+  <h2 class="sub-h rv">メディア掲載・過去の実績</h2>
+  <p class="lead rv" style="margin-top:0;">メディアに掲載された記事と、携わったプレスリリースの記録です。</p>
+  <div class="news-list" style="margin-top:22px;">
+    <article class="news-card rv">
+          <span class="date-pill">2026.07.31</span>
+          <div class="body">
+            <span class="cat pr">プレスリリース</span>
+            <h3><a href="https://prtimes.jp/main/html/rd/p/000000014.000109585.html" target="_blank" rel="noopener">「推しの間」正式ローンチ — PR TIMES</a></h3>
+            <p>VTuberとの1on1体験「推しの間」が正式ローンチ。柳透はプロデューサーとして企画・体験設計・実証テスト3回・広報・販売設計を担当。PR TIMES「旬速」7位を獲得。チケット: <a href="https://livepocket.jp/e/osinoma" target="_blank" rel="noopener">LivePocket</a></p>
+          </div>
+        </article>
+
+    <article class="news-card rv">
+          <span class="date-pill">2024.12</span>
+          <div class="body">
+            <span class="cat pr">プレスリリース</span>
+            <h3><a href="https://prtimes.jp/main/html/rd/p/000000416.000034617.html" target="_blank" rel="noopener">ついにベールを脱ぐ！ VketReal2024の秘密を発表！ — PR TIMES（株式会社 HIKKY）</a></h3>
+            <p>HIKKY在籍時に広報PRを担当したVketReal関連リリース。</p>
+          </div>
+        </article>
+
+    <article class="news-card rv">
+          <span class="date-pill">2024.09.19</span>
+          <div class="body">
+            <span class="cat pr">プレスリリース</span>
+            <h3><a href="https://prtimes.jp/main/html/rd/p/000000393.000034617.html" target="_blank" rel="noopener">『VketReal 2024 Winter』12月21日（土）～22日（日）開催決定！ — PR TIMES（株式会社 HIKKY）</a></h3>
+            <p>現実と完全融合するメタバースが登場。HIKKY在籍時に広報PRを担当。</p>
+          </div>
+        </article>
+
+    <article class="news-card rv">
+          <span class="date-pill">2023.09</span>
+          <div class="body">
+            <span class="cat">メディア掲載</span>
+            <h3><a href="https://www.kobe-np.co.jp/rentoku/omoshiro/202309/0016814742.shtml" target="_blank" rel="noopener">神戸新聞NEXT — 「ヴァーチャルでも道頓堀ダイブ！阪神優勝で300人以上がドボン」</a></h3>
+            <p>阪神優勝時のダイブ集会を報道。ほか<a href="https://www.j-cast.com/trend/2023/09/23469388.html?p=all" target="_blank" rel="noopener">J-CASTトレンド</a>、<a href="https://encount.press/archives/513988/" target="_blank" rel="noopener">ENCOUNT</a>、<a href="https://news.denfaminicogamer.jp/news/230914e" target="_blank" rel="noopener">電ファミニコゲーマー</a>にも掲載。</p>
+          </div>
+        </article>
+
+    <article class="news-card rv">
+          <span class="date-pill">2022.03</span>
+          <div class="body">
+            <span class="cat">メディア掲載</span>
+            <h3><a href="https://www.moguravr.com/virtual-dotonbori-in-osaka/" target="_blank" rel="noopener">MoguLive — バーチャル道頓堀 公開報道・企画者インタビュー</a></h3>
+            <p>ワールド公開の第一報と、企画者・柳透へのインタビュー。</p>
+          </div>
+        </article>
+
+    <article class="news-card rv">
+          <span class="date-pill">2022</span>
+          <div class="body">
+            <span class="cat">メディア掲載</span>
+            <h3><a href="https://panora.tokyo/archives/46477" target="_blank" rel="noopener">PANORA（バーチャルライフマガジン）— 柳透案内のワールド紹介</a></h3>
+            <p>「VRChatコミュニティ『VRChat関西部』の主催、柳透さん」として紹介。<br /></p>
+          </div>
+        </article>
+
+    <article class="news-card rv">
+          <span class="date-pill">2022</span>
+          <div class="body">
+            <span class="cat">メディア掲載</span>
+            <h3><a href="https://toyokeizai.net/articles/-/582304?page=3" target="_blank" rel="noopener">東洋経済オンライン — 「2025年に向けて白熱『バーチャル万博』の完成度」</a></h3>
+            <p>3つのバーチャル道頓堀を比較する特集で、有志版の企画者としてコメントと現地写真が掲載。</p>
+          </div>
+        </article>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,64 A72,30 0 0 0 144,64 A72,30 0 0 0 288,64 A72,30 0 0 0 432,64 A72,30 0 0 0 576,64 A72,30 0 0 0 720,64 A72,30 0 0 0 864,64 A72,30 0 0 0 1008,64 A72,30 0 0 0 1152,64 A72,30 0 0 0 1296,64 A72,30 0 0 0 1440,64 L1440,90 L0,90 Z" fill="#ff8fab"/></svg>
+  <div class="foot-band">
+    <div class="wrap">
+      <nav class="foot-nav" aria-label="サイトメニュー">
+        <a href="index.html">TOP</a>
+        <a href="news.html">NEWS</a>
+        <a href="profile.html">PROFILE</a>
+        <a href="portfolio.html">PORTFOLIO</a>
+        <a href="vrchat.html">VRChat</a>
+        <a href="contact.html">CONTACT</a>
+      </nav>
+      <div class="foot-mid">
+        <div class="sns-row">
+          <a class="sns-btn light" href="https://x.com/yanagi_tooru" target="_blank" rel="noopener" aria-label="X（@yanagi_tooru）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a class="sns-btn light" href="https://www.youtube.com/@yanagitooru" target="_blank" rel="noopener" aria-label="YouTube チャンネル"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12s0-3.9-.5-5.7a2.94 2.94 0 0 0-2.07-2.07C18.6 4.75 12 4.75 12 4.75s-6.6 0-8.43.48A2.94 2.94 0 0 0 1.5 6.3C1 8.1 1 12 1 12s0 3.9.5 5.7a2.94 2.94 0 0 0 2.07 2.07c1.83.48 8.43.48 8.43.48s6.6 0 8.43-.48a2.94 2.94 0 0 0 2.07-2.07C23 15.9 23 12 23 12zM9.8 15.6V8.4l6.27 3.6z"/></svg></a>
+        </div>
+        <p class="foot-copy">© YANAGI TOORU</p>
+      </div>
+    </div>
+  </div>
+</footer>
+</div>
+
+<div class="view" data-view="portfolio" hidden>
+<header class="page-head">
+  <div class="wrap head-inner">
+    <h1 class="head-en">PORTFOLIO</h1>
+    <p class="head-jp">主な実績・プロジェクト</p>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,64 A72,30 0 0 0 144,64 A72,30 0 0 0 288,64 A72,30 0 0 0 432,64 A72,30 0 0 0 576,64 A72,30 0 0 0 720,64 A72,30 0 0 0 864,64 A72,30 0 0 0 1008,64 A72,30 0 0 0 1152,64 A72,30 0 0 0 1296,64 A72,30 0 0 0 1440,64 L1440,90 L0,90 Z" fill="#fff9fb"/></svg>
+</header>
+
+<main class="wrap page-main">
+  <p class="lead rv">VRChat以外の領域での主な実績・プロジェクトです。VRChat関西部プロデュースのワールドについては <a href="vrchat.html">VRChatページ</a> にまとめています。</p>
+
+  <div class="grid-2">
+    
+    <div class="card rv" id="banpaku" style="--d:0.08s">
+      <span class="tag sun">万博</span>
+      <h3>大阪・関西万博「バーチャル万博」</h3>
+      <p>大阪・関西万博 バーチャル万博内の2空間の制作PMと、リアル会場のVR機器6台の導入を担当しました（2025年）。4名のチームで進め、公開後約2か月間の対応まで行いました。会場で自分で撮影した360度映像をもとに、VRChatで「大阪・関西万博の思い出を語る会」を開いたのも、思い出深い企画です。</p>
+    </div>
+    <div class="card rv" style="--d:0s">
+      <span class="tag">プロデュース</span>
+      <h3>推しの間</h3>
+      <p>VTuberと参加者が60分間1対1で過ごすイマーシブトーク体験「推しの間」のプロデューサー。企画・体験設計・実証テスト3回・広報・販売設計を担当し、2026年7月31日に正式ローンチしました。PR TIMES「旬速」7位を獲得しています。会場はanywhere café OSAKA。</p>
+      <p>リリース: <a href="https://prtimes.jp/main/html/rd/p/000000014.000109585.html" target="_blank" rel="noopener">PR TIMES</a> ／ チケット: <a href="https://livepocket.jp/e/osinoma" target="_blank" rel="noopener">LivePocket</a></p>
+    </div>
+    
+    <div class="card rv" style="--d:0.08s">
+      <span class="tag teal">カフェ</span>
+      <h3>anywhere café OSAKA</h3>
+      <p>2025年11月から、広報・デジタル担当ディレクター（外部パートナー）として担当しています。「推しの間」の会場でもあります。</p>
+      <p>2026年4月25日には、PICOとのコラボVR体験会を開催しました。</p>
+    </div>
+    <div class="card rv" style="--d:0s">
+      <span class="tag teal">団体</span>
+      <img class="card-photo" src="assets/immersive-group.jpg" alt="イマーシブクラウドのメンバーがVRChatの公演ワールドに集合した様子" width="787" height="358" loading="lazy" />
+      <img src="assets/immersive-logo.jpg" alt="イマーシブクラウドのロゴ" width="360" height="360" loading="lazy" style="width:150px; height:auto; border-radius:16px; border:2px solid var(--line); background:#fff; margin:2px 0 14px;" />
+      <h3>イマーシブクラウド</h3>
+      <p>VRマーダーミステリー団体。2025年1月から柳透が代表を務めます。運営31名で20作品を扱い、月平均約12公演を実施しています。小学館『マダマダのマダミスコレクション』第1弾『旧校舎肝試し殺人事件』のシナリオを団体として担当し、マダミスアプリ「ウズ」で2025年10月に配信されました。</p>
+      <p>公式サイト: <a href="https://www.immersivecloud.info/" target="_blank" rel="noopener">immersivecloud.info</a></p>
+    </div>
+    <div class="card rv" id="pr" style="--d:0.08s">
+      <span class="tag plain">広報PR</span>
+      <h3>株式会社HIKKY 広報PR</h3>
+      <p>2024年2月〜2025年8月、業務委託で広報PR・ユーザーコミュニケーションを担当。主にVketReal側の広報PRとUGC施策を手がけ、VketReal 2024 summer大阪会場では現場統括を務めました。担当したVketRealのプレスリリースは、大きな反響を集めました。</p>
+    </div>
+    <div class="card rv" id="metta-omoro" style="--d:0s">
+      <span class="tag plain">イベント</span>
+      <img class="card-photo" src="assets/works-metta-omoro-1.webp" alt="「メッタおもろ祭り（第3回）電脳おしごと縁日〜おしごとRPG〜」のキービジュアル（2026年7月18日・グラングリーン大阪）" width="920" height="450" loading="lazy" />
+      <h3>メッタおもろ祭り</h3>
+      <p>VRChat関西部として企画・運営に参加（出展も）。これまでに3回開催し、来場は約100名→約200名→約300名と、回を追うごとに増えています。第3回は協賛7社、出展約27組で、2026年7月18日にグラングリーン大阪 Blooming Campで開催しました。担当はテーマ設計、出展営業、協賛集め、設営、当日運営です。</p>
+      <p>イベント記録: <a href="https://note.com/mechameta/n/ncccb5a15b4f9" target="_blank" rel="noopener">note</a>／チケット: <a href="https://livepocket.jp/e/w6du0" target="_blank" rel="noopener">LivePocket</a></p>
+    </div>
+    <div class="card rv" style="--d:0s">
+      <span class="tag">イベント</span>
+      <h3>XNAMBA PARTY</h3>
+      <p>メタ大阪の音楽イベント「XNAMBA PARTY」の企画・運営に携わっています。</p>
+      <p>公式X: <a href="https://x.com/xnamba_info" target="_blank" rel="noopener">@xnamba_info</a></p>
+    </div>
+    <div class="card rv" id="jsf" style="--d:0.08s">
+      <span class="tag teal">フォーラム</span>
+      <h3>Japan Spatial Forum</h3>
+      <p>空間・メタバース領域のフォーラム「Japan Spatial Forum Osaka 2026」は、2026年11月20日になんばスカイオで開催され、柳透はプロデューサーを務めました。</p>
+    </div>
+  </div>
+
+  
+  <h2 class="sub-h rv">MOVIE</h2>
+  <div class="video-grid" style="margin-top:8px;">
+<div class="rv" style="--d:0.08s">
+<div class="video-frame">
+<iframe src="https://www.youtube-nocookie.com/embed/cC4q5QSwfpQ" title="グラングリーン大阪（うめきた公園）を再現したワールド｜11.20公開 ティザーPV" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+<p class="video-cap">グラングリーン大阪（うめきた公園）を再現したワールド｜11.20公開 ティザーPV（柳透 個人チャンネル）— VRChat関西部が非公式に再現したワールドのPV</p>
+</div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,64 A72,30 0 0 0 144,64 A72,30 0 0 0 288,64 A72,30 0 0 0 432,64 A72,30 0 0 0 576,64 A72,30 0 0 0 720,64 A72,30 0 0 0 864,64 A72,30 0 0 0 1008,64 A72,30 0 0 0 1152,64 A72,30 0 0 0 1296,64 A72,30 0 0 0 1440,64 L1440,90 L0,90 Z" fill="#ff8fab"/></svg>
+  <div class="foot-band">
+    <div class="wrap">
+      <nav class="foot-nav" aria-label="サイトメニュー">
+        <a href="index.html">TOP</a>
+        <a href="news.html">NEWS</a>
+        <a href="profile.html">PROFILE</a>
+        <a href="portfolio.html">PORTFOLIO</a>
+        <a href="vrchat.html">VRChat</a>
+        <a href="contact.html">CONTACT</a>
+      </nav>
+      <div class="foot-mid">
+        <div class="sns-row">
+          <a class="sns-btn light" href="https://x.com/yanagi_tooru" target="_blank" rel="noopener" aria-label="X（@yanagi_tooru）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a class="sns-btn light" href="https://www.youtube.com/@yanagitooru" target="_blank" rel="noopener" aria-label="YouTube チャンネル"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12s0-3.9-.5-5.7a2.94 2.94 0 0 0-2.07-2.07C18.6 4.75 12 4.75 12 4.75s-6.6 0-8.43.48A2.94 2.94 0 0 0 1.5 6.3C1 8.1 1 12 1 12s0 3.9.5 5.7a2.94 2.94 0 0 0 2.07 2.07c1.83.48 8.43.48 8.43.48s6.6 0 8.43-.48a2.94 2.94 0 0 0 2.07-2.07C23 15.9 23 12 23 12zM9.8 15.6V8.4l6.27 3.6z"/></svg></a>
+        </div>
+        <p class="foot-copy">© YANAGI TOORU</p>
+      </div>
+    </div>
+  </div>
+</footer>
+</div>
+
+<div class="view" data-view="vrchat" hidden>
+<header class="page-head">
+<div class="wrap head-inner">
+<h1 class="head-en">VRChat</h1>
+<p class="head-jp">VRChat関西部プロデュース</p>
+</div>
+<svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,64 A72,30 0 0 0 144,64 A72,30 0 0 0 288,64 A72,30 0 0 0 432,64 A72,30 0 0 0 576,64 A72,30 0 0 0 720,64 A72,30 0 0 0 864,64 A72,30 0 0 0 1008,64 A72,30 0 0 0 1152,64 A72,30 0 0 0 1296,64 A72,30 0 0 0 1440,64 L1440,90 L0,90 Z" fill="#fff9fb"/></svg>
+</header>
+
+<main class="wrap page-main">
+  <p class="lead rv">VRChat関西部がプロデュースするワールドと、コミュニティの紹介です。関西の名所を再現したワールドを中心に、柳透はプロデューサーとして企画・制作チームを率いています。</p>
+
+<!-- ===== バーチャル道頓堀 特集 ===== -->
+  <h2 class="sub-h rv" id="dotonbori">バーチャル道頓堀 特集</h2>
+  <div class="grid-2" style="align-items:start;">
+    <div class="rv">
+      <p class="lead" style="margin-top:0;">
+        「大阪の道頓堀を、バーチャルでもう一度つくる」——2022年3月に公開したワールドです。VRChat関西部のメンバー約20名で制作し、柳透は企画・ディレクション・進行管理・広報を担当しました。
+        グリコサインや道頓堀川沿いの街並みを再現し、公開直後から多くのメディアに取り上げられました。
+      </p>
+      <table class="data-table" style="margin-top:20px;">
+        <tr><th>公開</th><td>2022年3月</td></tr>
+        <tr><th>企画</th><td>柳透（VRChat関西部）</td></tr>
+        <tr><th>制作</th><td>VRChat関西部メンバー約20名</td></tr>
+        <tr><th>担当</th><td>企画・ディレクション・進行管理・広報（柳透）</td></tr>
+        <tr><th>累計訪問数</th><td>7万回以上</td></tr>
+      </table>
+    </div>
+    <div class="rv">
+      <figure class="feature-photo">
+        <img src="assets/dotonbori-glico.jpg" alt="VRChatワールド「バーチャル道頓堀」の風景。グリコサイン風の看板と提灯が並ぶ夜の道頓堀" width="738" height="286" loading="lazy" />
+        <figcaption>ワールド内の風景（VRChatスクリーンショット）— グリコサインを望むメインストリート</figcaption>
+      </figure>
+      <p style="margin-top:20px;">
+        <a class="btn btn-primary" href="https://vrch.at/gmeksngp" target="_blank" rel="noopener">ワールドに行ってみる（VRChat）</a>
+      </p>
+      <figure class="feature-photo" style="margin-top:22px;">
+        <img src="assets/dotonbori-night.jpg" alt="VRChatワールド「バーチャル道頓堀」内のスクリーンショット。看板が立ち並ぶ夜の通り" width="637" height="377" loading="lazy" />
+        <figcaption>ワールド内の風景（VRChatスクリーンショット）— 夜の道頓堀の通り</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="card rv" style="margin-top:28px;">
+    <span class="tag sun">2023.09.14</span>
+    <h3>阪神優勝「バーチャル道頓堀ダイブ」集会</h3>
+    <p>
+      2023年9月14日、阪神タイガースの18年ぶりリーグ優勝を受け、現実では禁じられた「道頓堀ダイブ」をバーチャルで叶える集会が開かれました。
+      発起人は燕谷古雅氏。開催にあたり関西部部長・柳透が「飛び込んでもええよ」と許可し、事前アンケート（約570回答）の9割が賛成して決行。
+      柳透自身も並行イベント「Vやねん！アレ決まるか！？バーチャル道頓堀にダイブ！」を主催しました。
+      同時接続は複数インスタンス合算で300人以上（主催者談）にのぼり、神戸新聞NEXT、J-CASTトレンド、ENCOUNT、電ファミニコゲーマーなどが報じています。
+    </p>
+    <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 210px)); gap:14px; margin-top:16px;">
+      <img class="news-thumb" style="max-width:none; margin:0; aspect-ratio:306/429;" src="assets/dive-poster-1.jpg" alt="「Vやねん！アレ決まるか！？バーチャル道頓堀川にダイブ！！」の告知画像（2023年9月14日23時30分開催）" width="306" height="429" loading="lazy" />
+      <img class="news-thumb" style="max-width:none; margin:0; aspect-ratio:306/429;" src="assets/dive-poster-2.jpg" alt="「バーチャル道頓堀でダイブしよう集会」の告知画像。参加方法はVRChat関西部グループ（KANSAI.6713）のGroup+インスタンスにJOIN" width="306" height="429" loading="lazy" />
+    </div>
+  </div>
+  <h2 class="sub-h rv">そのほかの関西部ワールド</h2>
+  <div class="grid-2">
+    <div class="card rv" style="--d:0s">
+      <span class="tag">ワールド</span>
+      <img class="card-photo" src="assets/vrc-hanshin-thumb.webp" alt="VRChatワールド「Hanshin Racecourse」の公式サムネイル。阪神競馬場のコースと大型ビジョンを再現したワールドの風景" width="800" height="600" loading="lazy" />
+      <h3>バーチャル阪神競馬場「Hanshin Racecourse」</h3>
+      <p>阪神競馬場をVRChat上に再現した、VRChat関西部プロデュースのワールドです。2024年4月に公開され、桜花賞予想会などのイベントも開かれています。</p>
+      <p>ワールド: <a href="https://vrchat.com/home/world/wrld_7cb01d71-e24f-4074-8a9e-46fbbb84e7f1" target="_blank" rel="noopener">Hanshin Racecourse（VRChat）</a></p>
+    </div>
+    <div class="card rv" style="--d:0.08s">
+      <span class="tag">ワールド</span>
+      <img class="card-photo" src="assets/works-vrchat-kansai-1.webp" alt="VRChatワールド「グラングリーン大阪（うめきた公園）非公式再現」のサムネイル。夜のうめきた公園と淀川花火、大屋根とスカイビルの夜景" width="640" height="480" loading="lazy" />
+      <h3>グラングリーン大阪ワールド</h3>
+      <p>グラングリーン大阪（うめきた公園）をVRChat上に再現した、VRChat関西部プロデュースのワールドです。ティザーPVも公開されています。</p>
+    </div>
+  </div>
+
+  <h2 class="sub-h rv">VRChat関西部</h2>
+  <div class="grid-2">
+    <div class="card rv" style="--d:0.08s">
+      <span class="tag teal">コミュニティ</span>
+      <img class="card-photo" src="assets/kansai-meetup.jpg" alt="VRChat関西部の定期交流会で、メンバーがワールド内に集合した様子" width="787" height="338" loading="lazy" />
+      <img class="card-photo" src="assets/kansai-dotonbori.jpg" alt="VRChat関西部のメンバーがバーチャル道頓堀に集合した様子" width="787" height="286" loading="lazy" />
+      <h3>VRChat関西部</h3>
+      <p>関西のVRChatユーザーが集うコミュニティで、柳透が部長を務めています。2019年から関西のVRChatコミュニティづくりを続け、大規模オフ会など関西のVRChatユーザーを集める企画を重ねてきました。2021年8月にVRChat関西部を立ち上げ、バーチャル道頓堀の制作母体として、ワールド制作や地域連携イベントを続けています。</p>
+      <p>参加方法: VRChatグループ「VRChat関西部（KANSAI.6713）」に参加リクエストを送るところから。交流会やイベントの告知は公式XとDiscordサーバーで行っています。初めての方も歓迎です。</p>
+      <p><a href="https://vrchat.com/home/group/grp_e827f9be-d183-4804-a3ad-6682f41dbead" target="_blank" rel="noopener">VRChatグループに参加する →</a>　<a href="https://x.com/VRChatKANSAI" target="_blank" rel="noopener">公式X（@VRChatKANSAI）→</a></p>
+    </div>
+  </div>
+
+  <h2 class="sub-h rv">動画で見るVRChat関西部</h2>
+  <div class="video-grid" style="margin-top:8px;">
+<div class="rv">
+<div class="video-frame">
+<iframe src="https://www.youtube-nocookie.com/embed/0vd3DDvKVS8" title="Virtual Dotonbori in OSAKA ワールド紹介映像 -VRChat関西部公式 Ver-" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+<p class="video-cap">Virtual Dotonbori in OSAKA ワールド紹介映像 -VRChat関西部公式 Ver-</p>
+</div>
+<div class="rv" style="--d:0.08s">
+<div class="video-frame">
+<iframe src="https://www.youtube-nocookie.com/embed/GcZWyeQ0msw" title="VRChat関西部 ワールド紹介動画" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+<p class="video-cap">VRChat関西部のワールド紹介動画</p>
+</div>
+<div class="rv">
+<div class="video-frame">
+<iframe src="https://www.youtube-nocookie.com/embed/5YcTCh8wdy8" title="関西ユーザーに大人気！初心者大歓迎のバーチャルコミュニティとは？" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+<p class="video-cap">関西ユーザーに大人気！初心者大歓迎のバーチャルコミュニティとは？（柳透 個人チャンネル）— 阪神タイガース優勝記念バーチャル道頓堀ダイブイベント、バーチャル養父市コラボツアー、関西定期交流会を紹介</p>
+</div>
+  </div>
+</main>
+
+<footer class="site-foot">
+<svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,64 A72,30 0 0 0 144,64 A72,30 0 0 0 288,64 A72,30 0 0 0 432,64 A72,30 0 0 0 576,64 A72,30 0 0 0 720,64 A72,30 0 0 0 864,64 A72,30 0 0 0 1008,64 A72,30 0 0 0 1152,64 A72,30 0 0 0 1296,64 A72,30 0 0 0 1440,64 L1440,90 L0,90 Z" fill="#ff8fab"/></svg>
+<div class="foot-band">
+<div class="wrap">
+<nav class="foot-nav" aria-label="サイトメニュー">
+<a href="index.html">TOP</a>
+<a href="news.html">NEWS</a>
+<a href="profile.html">PROFILE</a>
+<a href="portfolio.html">PORTFOLIO</a>
+<a href="vrchat.html">VRChat</a>
+<a href="contact.html">CONTACT</a>
+</nav>
+<div class="foot-mid">
+<div class="sns-row">
+<a class="sns-btn light" href="https://x.com/yanagi_tooru" target="_blank" rel="noopener" aria-label="X（@yanagi_tooru）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+<a class="sns-btn light" href="https://www.youtube.com/@yanagitooru" target="_blank" rel="noopener" aria-label="YouTube チャンネル"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12s0-3.9-.5-5.7a2.94 2.94 0 0 0-2.07-2.07C18.6 4.75 12 4.75 12 4.75s-6.6 0-8.43.48A2.94 2.94 0 0 0 1.5 6.3C1 8.1 1 12 1 12s0 3.9.5 5.7a2.94 2.94 0 0 0 2.07 2.07c1.83.48 8.43.48 8.43.48s6.6 0 8.43-.48a2.94 2.94 0 0 0 2.07-2.07C23 15.9 23 12 23 12zM9.8 15.6V8.4l6.27 3.6z"/></svg></a>
+</div>
+<p class="foot-copy">© YANAGI TOORU</p>
+</div>
+</div>
+</div>
+</footer>
+</div>
+
+<div class="view" data-view="contact" hidden>
+<header class="page-head">
+  <div class="wrap head-inner">
+    <h1 class="head-en">CONTACT</h1>
+    <p class="head-jp">お問い合わせ</p>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,64 A72,30 0 0 0 144,64 A72,30 0 0 0 288,64 A72,30 0 0 0 432,64 A72,30 0 0 0 576,64 A72,30 0 0 0 720,64 A72,30 0 0 0 864,64 A72,30 0 0 0 1008,64 A72,30 0 0 0 1152,64 A72,30 0 0 0 1296,64 A72,30 0 0 0 1440,64 L1440,90 L0,90 Z" fill="#fff9fb"/></svg>
+</header>
+
+<main class="wrap page-main">
+  <div class="contact-card rv-pop">
+    <img class="avatar-mini" src="assets/avatar.jpg" alt="柳透のアバターアイコン" width="400" height="400" />
+    <h2>お仕事のご依頼・ご相談</h2>
+    <p>
+      メタバース／VRChatの企画・体験設計、広報PR、コミュニティ運営、イベント出演・登壇のご相談は、メール（yanagitooru0219@gmail.com）またはフォームからご連絡ください。X（@yanagi_tooru）のダイレクトメッセージでも受け付けています。企画の壁打ちだけでも歓迎です。まだ頼むか決めていない段階の、企画の相談だけでも大丈夫です。
+    </p>
+    <div class="btns">
+      <a class="btn btn-primary" href="mailto:yanagitooru0219@gmail.com">メールで連絡する</a>
+      <a class="btn btn-white" href="https://docs.google.com/forms/d/e/1FAIpQLSeoZAgj-Nj5YMeIHHSjstCXWg_t9gfMLROgEUipXy2bf--3sg/viewform" target="_blank" rel="noopener">フォームで相談する</a>
+      <a class="btn btn-white" href="https://x.com/yanagi_tooru" target="_blank" rel="noopener">XのDMで連絡する</a>
+      <a class="btn btn-white" href="https://www.youtube.com/@yanagitooru" target="_blank" rel="noopener">YouTube チャンネル</a>
+    </div>
+    <p class="small" style="margin:20px auto 0; color:var(--ink-soft);">ご連絡の際は、内容・日程・ご予算をお書きください。決まっていない項目は空欄でも大丈夫です。通常2〜3日以内に返信します。</p>
+  </div>
+
+  <h2 class="sub-h rv">リンク集 — 柳透（個人）</h2>
+  <ul class="link-list rv">
+    <li><a href="https://x.com/yanagi_tooru" target="_blank" rel="noopener"><span>X — 柳透<span class="sub">@yanagi_tooru／最新情報はこちら</span></span><span class="arrow">→</span></a></li>
+    <li><a href="https://www.youtube.com/@yanagitooru" target="_blank" rel="noopener"><span>YouTube — 柳透<span class="sub">@yanagitooru／配信・動画</span></span><span class="arrow">→</span></a></li>
+    <li><a href="https://twipla.jp/users/yanagi_tooru" target="_blank" rel="noopener"><span>TwiPla — 柳透マイページ<span class="sub">イベント参加表明・プロフィール</span></span><span class="arrow">→</span></a></li>
+    <li><a href="mailto:yanagitooru0219@gmail.com"><span>メール — 柳透<span class="sub">yanagitooru0219@gmail.com／ご依頼の際は、内容と日程をお書きください</span></span><span class="arrow">→</span></a></li>
+  </ul>
+
+  <h2 class="sub-h rv">リンク集 — 団体</h2>
+  <ul class="link-list rv">
+    <li><a href="https://x.com/VRChatKANSAI" target="_blank" rel="noopener"><span>X — VRChat関西部 公式<span class="sub">@VRChatKANSAI</span></span><span class="arrow">→</span></a></li>
+    <li><a href="https://vrchat.com/home/group/grp_e827f9be-d183-4804-a3ad-6682f41dbead" target="_blank" rel="noopener"><span>VRChatグループ — VRChat関西部<span class="sub">KANSAI.6713</span></span><span class="arrow">→</span></a></li>
+    <li><a href="https://www.immersivecloud.info/" target="_blank" rel="noopener"><span>イマーシブクラウド 公式サイト<span class="sub">VRマーダーミステリー団体</span></span><span class="arrow">→</span></a></li>
+  </ul>
+</main>
+
+<footer class="site-foot">
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,64 A72,30 0 0 0 144,64 A72,30 0 0 0 288,64 A72,30 0 0 0 432,64 A72,30 0 0 0 576,64 A72,30 0 0 0 720,64 A72,30 0 0 0 864,64 A72,30 0 0 0 1008,64 A72,30 0 0 0 1152,64 A72,30 0 0 0 1296,64 A72,30 0 0 0 1440,64 L1440,90 L0,90 Z" fill="#ff8fab"/></svg>
+  <div class="foot-band">
+    <div class="wrap">
+      <nav class="foot-nav" aria-label="サイトメニュー">
+        <a href="index.html">TOP</a>
+        <a href="news.html">NEWS</a>
+        <a href="profile.html">PROFILE</a>
+        <a href="portfolio.html">PORTFOLIO</a>
+        <a href="vrchat.html">VRChat</a>
+        <a href="contact.html">CONTACT</a>
+      </nav>
+      <div class="foot-mid">
+        <div class="sns-row">
+          <a class="sns-btn light" href="https://x.com/yanagi_tooru" target="_blank" rel="noopener" aria-label="X（@yanagi_tooru）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a class="sns-btn light" href="https://www.youtube.com/@yanagitooru" target="_blank" rel="noopener" aria-label="YouTube チャンネル"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12s0-3.9-.5-5.7a2.94 2.94 0 0 0-2.07-2.07C18.6 4.75 12 4.75 12 4.75s-6.6 0-8.43.48A2.94 2.94 0 0 0 1.5 6.3C1 8.1 1 12 1 12s0 3.9.5 5.7a2.94 2.94 0 0 0 2.07 2.07c1.83.48 8.43.48 8.43.48s6.6 0 8.43-.48a2.94 2.94 0 0 0 2.07-2.07C23 15.9 23 12 23 12zM9.8 15.6V8.4l6.27 3.6z"/></svg></a>
+        </div>
+        <p class="foot-copy">© YANAGI TOORU</p>
+      </div>
+    </div>
+  </div>
+</footer>
+</div>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
